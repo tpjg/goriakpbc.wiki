@@ -1,0 +1,15 @@
+Riak has "tunable CAP controls", see http://docs.basho.com/riak/latest/tutorials/fast-track/Tunable-CAP-Controls-in-Riak/ for more information.
+
+Simply supply the needed control to an RObject when it gets created. This can be supplied as one or more map[string]uint32 values, like in the example below:
+
+```go
+obj := bucket.New("key_of_object", map[string]uint32{"r": 1, "w": 1})
+```
+
+There are predefined values for R=1, PR=1, W=1, DW=1, PW=1:
+
+```go
+obj := bucket.New("key_of_object", riak.R1, riak.W1, riak.PW1)
+// or retrieve an already existing object from Riak:
+obj2, err := bucket.Get("key", riak.R1, riak.W1, riak.PW1)
+```
