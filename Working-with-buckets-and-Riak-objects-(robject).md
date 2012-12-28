@@ -22,8 +22,17 @@ Creating a new object and storing it:
 ```go
 obj := bucket.New("key_of_new_object")
 obj.ContentType = "text/plain"
-obj.Data = []byte("some more data")
+obj.Data = []byte("some text data")
 err := obj.Store()
+```
+
+To create an object and have Riak assign a key simply supply an empty string:
+```go
+obj := bucket.New("key_of_new_object")
+obj.ContentType = "text/plain"
+obj.Data = []byte("some text data")
+err := obj.Store()
+fmt.Printf("Key of newly stored object = %v\n", obj.Key)
 ```
 
 Retrieving an object and deleting it:
@@ -36,4 +45,3 @@ Deleting an object directly without retrieving it first:
 ```go
 err = bucket.Delete("key_of_object")
 ```
-
