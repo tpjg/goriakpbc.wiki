@@ -14,6 +14,8 @@ import (
 
 func main() {
 	client := riak.NewPool("127.0.0.1:8087", 5)
+	// to use a single connection only, use:
+	// client := riak.New("127.0.0.1:8087")
 	err := client.Connect()
 	if err != nil {
 		fmt.Println("Cannot connect, is Riak running?")
