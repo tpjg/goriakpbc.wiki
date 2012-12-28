@@ -1,8 +1,3 @@
-Overview of the goriakpbc library:
-
-Initializing a connection to Riak
-Working with Riak Objects
-Adding options (quorums)
-Secondary Indexes (2i)
-MapReduce
-Document Models or ORM
+* [Setting up the connection](https://github.com/tpjg/goriakpbc/wiki/Setting-up-the-connection)
+* [Working with buckets and Riak objects (robject)](https://github.com/tpjg/goriakpbc/wiki/Working-with-buckets-and-Riak-objects-(robject))
+* [Tunable CAP controls](https://github.com/tpjg/goriakpbc/wiki/Tunable-CAP-controls)
