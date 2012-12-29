@@ -13,3 +13,21 @@ obj := bucket.New("key_of_object", riak.R1, riak.W1, riak.PW1)
 // or retrieve an already existing object from Riak:
 obj2, err := bucket.Get("key", riak.R1, riak.W1, riak.PW1)
 ```
+
+Also for Document Models (ORM) these options can be supplied when the model is retrieved or created, like in the example below:
+
+```go
+type Device struct {
+    DownloadEnabled  bool    "download_enabled"
+    Ip               string  "ip"
+    Description      string  "description"
+    riak.Model
+}
+
+...
+
+var dev Device 
+err = client.New("devices", "", &dev, riak.W1, riak.PW1)
+// or retrieve an already existing Document Model from Riak:
+err = client.Load("devices", "abcdefghijklm", &dev, riak.R1)
+```
