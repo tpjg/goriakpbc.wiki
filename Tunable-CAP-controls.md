@@ -3,15 +3,15 @@ Riak has "tunable CAP controls", see http://docs.basho.com/riak/latest/tutorials
 Simply supply the needed R and W values to an RObject when it gets created. This can be supplied as one or more map[string]uint32 values, like in the example below:
 
 ```go
-obj := bucket.New("key_of_object", map[string]uint32{"r": 1, "w": 1})
+obj := bucket.New("new_key", map[string]uint32{"r": 1, "w": 1})
 ```
 
 There are predefined values for R=1, PR=1, W=1, DW=1, PW=1:
 
 ```go
-obj := bucket.New("key_of_object", riak.R1, riak.W1, riak.PW1)
+obj := bucket.New("new_key", riak.R1, riak.W1, riak.PW1)
 // or retrieve an already existing object from Riak:
-obj2, err := bucket.Get("key", riak.R1, riak.W1, riak.PW1)
+obj2, err := bucket.Get("existing_key", riak.R1, riak.W1, riak.PW1)
 ```
 
 Also for Document Models (ORM) these options can be supplied when the model is retrieved or created, like in the example below:
@@ -27,7 +27,7 @@ type Device struct {
 ...
 
 var dev Device 
-err = client.New("devices", "", &dev, riak.W1, riak.PW1)
+err = client.New("devices", "new_key", &dev, riak.W1, riak.PW1)
 // or retrieve an already existing Document Model from Riak:
-err = client.Load("devices", "abcdefghijklm", &dev, riak.R1)
+err = client.Load("devices", "existing_key", &dev, riak.R1)
 ```
