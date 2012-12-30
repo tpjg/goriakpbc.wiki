@@ -46,11 +46,11 @@ err = bucket.Delete("key_of_object")
 
 ## Siblings
 
-When a bucket allows for multiple values (AllowMult=true) then writes to the database may result in an object having multiple values, called Siblings in Riak. Otherwise Riak will use a "Last Write Win" approach. If an object is retrieved with Siblings then these will be available through the Siblings slice of the RObject. Each Sibling can have it's own Data and ContentType, as well as Links, Meta-data and Indexes. Use the Conflict function to determine if an object has Siblings.
+When a bucket allows for multiple values (AllowMult=true) then writes to the database may result in an object having multiple values, called Siblings in Riak. Otherwise Riak will use a "Last Write Wins" approach. If an object is retrieved with Siblings then these will be available through the Siblings slice of the RObject. Each Sibling has it's own Data and ContentType, as well as Links, Meta-data and Indexes. Use the Conflict function to determine if an object has Siblings.
 
 ```go
 obj, err := bucket.Get("key_of_object")
-if obj.Conflict {
+if obj.Conflict() {
     fmt.Println("Object has multiple values or siblings:")
     for _, sibling := range obj.Siblings {
         fmt.Printf("[%v] = %v\n", sibling.ContentType, sibling.Data)
