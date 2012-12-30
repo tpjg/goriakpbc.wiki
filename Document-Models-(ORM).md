@@ -45,7 +45,7 @@ err = dev.SaveAs("other_key")
 
 ## Resolving conflicts (siblings)
 
-If document models are stored in a bucket that allows multiple values or siblings a "Resolve" function must be implemented to resolve those conflicts. It is up to the application to merge the siblings in one model. If a model is loaded that has multiple siblings and no Resolve function is overriding the (*Model)Resolve an error will be returned. See below for the definition of the Resolver interface:
+If document models are stored in a bucket that allows multiple values or siblings a "Resolve" function must be implemented to resolve those conflicts. It is up to the application to merge the siblings in one model. If a model is loaded that has multiple siblings and no Resolve function is overriding the (*Model)Resolve function an error will be returned. See below for the definition of the Resolver interface:
 ```go
 type Resolver interface {
 	Resolve(int) error
