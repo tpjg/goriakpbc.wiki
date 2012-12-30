@@ -43,3 +43,41 @@ dev.Description = "Some other device"
 err = dev.SaveAs("other_key")
 ```
 
+## Resolving conflicts (siblings)
+
+If document models are stored in a bucket that allows multiple values or siblings a "Resolve" function must be implemented to resolve those conflicts. It is up to the application to merge the siblings in one model. If a model is loaded that has multiple siblings and no Resolve function is overriding the (*Model)Resolve an error will be returned. See below for the definition of the Resolver interface:
+```go
+type Resolver interface {
+	Resolve(int) error
+}
+
+func (*Model) Resolve(count int) (err error) {
+	return errors.New("Resolve not implemented")
+}
+```
+
+The function receives the number of siblings that are present that have data and a typical function should first create a slice for those siblings and get them populated. See the example below that solves the conflict for the Device struct used in earlier examples:
+```go
+func (d *Device) Resolve(count int) (err error) {
+	// Get siblings populated
+	siblings := make([]Device, count, count)
+	err = d.GetSiblings(siblings)
+	// Resolve the conflict (in some arbitrary way, in this example the
+	// longest Description is choosen, the first non-empty Ip and
+	// DownloadEnabled is set to true if any of the siblings have it
+	// set to true
+	d.DownloadEnabled = false
+	d.Ip = ""
+	for _, s := range siblings {
+		if len(s.Description) > len(d.Description) {
+			d.Description = s.Description
+		}
+		if d.Ip == "" {
+			d.Ip = s.Ip
+		}
+		if s.DownloadEnabled {
+			d.DownloadEnabled = true
+		}
+	}
+}
+```
