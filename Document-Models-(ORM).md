@@ -65,7 +65,7 @@ func (d *Device) Resolve(count int) (err error) {
 	// Resolve the conflict (in some arbitrary way, in this example the
 	// longest Description is choosen, the first non-empty Ip and
 	// DownloadEnabled is set to true if any of the siblings have it
-	// set to true
+	// set to true).
 	d.DownloadEnabled = false
 	d.Ip = ""
 	for _, s := range siblings {
