@@ -1,6 +1,6 @@
 Riak has "tunable CAP controls", see http://docs.basho.com/riak/latest/tutorials/fast-track/Tunable-CAP-Controls-in-Riak/ for more information.
 
-Simply supply the needed R and W values to an RObject when it gets created. This can be supplied as one or more map[string]uint32 values, like in the example below:
+The CAP control options must be supplied to an RObject when it gets created. Once created the options will automatically be used for all subsequent operations (like Reload, Store, Destroy). The controls can be supplied as one or more map[string]uint32 values, like in the example below:
 
 ```go
 obj := bucket.New("new_key", map[string]uint32{"r": 1, "w": 1})
@@ -29,5 +29,5 @@ type Device struct {
 var dev Device 
 err = client.New("devices", "new_key", &dev, riak.W1, riak.PW1)
 // or retrieve an already existing Document Model from Riak:
-err = client.Load("devices", "existing_key", &dev, riak.R1)
+err = client.Load("devices", "existing_key", &dev, riak.W1, riak.PW1)
 ```
