@@ -68,9 +68,10 @@ It is up to the application to resolve any conflicts and populate an objects Con
 In Riak an object can have a list of metadata (http://docs.basho.com/riak/latest/references/appendices/concepts/Keys-and-Objects/), this is accessible as a map[string]string; see the example below:
 ```go
 	// Create object
-	obj := bucket.New("metadata")
+	obj := bucket.New("key_of_new_object")
 	obj.ContentType = "text/plain"
 	obj.Data = []byte("some text")
 	// Add metadata
 	obj.Meta["test"] = "something"
+	err := obj.Store()
 ```
