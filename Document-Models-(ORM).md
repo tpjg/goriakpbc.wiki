@@ -60,7 +60,7 @@ The function receives the number of siblings that are present that have data and
 ```go
 func (d *Device) Resolve(count int) (err error) {
 	// Get siblings populated
-	siblings := make([]Device, count, count)
+	siblings := make([]Device, count)
 	err = d.GetSiblings(siblings)
 	// Resolve the conflict (in some arbitrary way, in this example the
 	// longest Description is choosen, the first non-empty Ip and
