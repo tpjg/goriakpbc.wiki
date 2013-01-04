@@ -44,16 +44,28 @@ err = dev.SaveAs("other_key")
 ```
 
 ## Relationships using links
-A model can link to another model or to many other models using "riak.One" and "riak.Many" links.
+A model can link to another model or to many other models using "riak.One" and "riak.Many" links. The links can retrieve the linked information and map it to a model.
 
 ```go
     type Device struct {
         DownloadEnabled  bool      "download_enabled"
         Ip               string    "ip"
         Description      string    "description"
-        ExtraData        riak.One  "extra_data"
+        LinkedDevice     riak.One  "device"
         Records          riak.Many "records"
         riak.Model
+    }
+
+...
+    var device Device
+...
+    var linkedDev Device
+    err = device.LinkedDevice.Get(&linkedDev)
+...
+    var rec Record
+    for _, v := range device.Records {
+        err = v.Get(&rec)
+        ...
     }
 ```
 
