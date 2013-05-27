@@ -14,10 +14,10 @@ For example the following Ruby/Ripple class:
 can be mapped to the following Go struct:
 ```go
     type Device struct {
-        DownloadEnabled  bool    "download_enabled"
-        Ip               string  "ip"
-        Description      string  "description"
-        riak.Model
+        DownloadEnabled  bool    `riak:"download_enabled"`
+        Ip               string  `riak:"ip"`
+        Description      string  `riak:"description"`
+        riak.Model       `riak:"devices"`
     }
 ```
 Note that it is required to have an (anonymous) riak.Model field. If the riak.Model field is an anonymous field this has the benefit that the functions like "Save" or "SaveAs" can be called directly as in the example below.
