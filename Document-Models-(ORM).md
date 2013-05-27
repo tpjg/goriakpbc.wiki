@@ -48,12 +48,12 @@ A model can link to another model or to many other models using "riak.One" and "
 
 ```go
     type Device struct {
-        DownloadEnabled  bool      "download_enabled"
-        Ip               string    "ip"
-        Description      string    "description"
-        LinkedDevice     riak.One  "device"
-        Records          riak.Many "records"
-        riak.Model
+        DownloadEnabled  bool      `riak:"download_enabled"`
+        Ip               string    `riak:"ip"`
+        Description      string    `riak:"description"`
+        LinkedDevice     riak.One  `riak:"device"`
+        Records          riak.Many `riak:"records"`
+        riak.Model       `riak:"devices"`
     }
 
 ...
