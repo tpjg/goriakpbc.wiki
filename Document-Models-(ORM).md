@@ -26,7 +26,7 @@ This example initializes a document model, sets the fields and saves it to Riak:
 ```go
 err := riak.ConnectClient("127.0.0.1:8087")
 var dev Device 
-err = NewModel("", &dev)
+err = riak.NewModel("", &dev)
 dev.DownloadEnabled = true
 dev.Ip = "192.168.1.10"
 dev.Description = "Some device"
@@ -37,7 +37,7 @@ fmt.Printf("Device saves as: %v\n", dev.Key())
 This example loads an existing model, changes a field and saves it under a different key:
 ```go
 var dev Device 
-err = LoadModel("key", &dev)
+err = riak.LoadModel("key", &dev)
 dev.Description = "Some other device"
 err = dev.SaveAs("other_key")
 ```
@@ -45,12 +45,12 @@ err = dev.SaveAs("other_key")
 Models can also be created in, or loaded from, another bucket (other then defined in the Model's struct definition):
 ```go
 var dev Device
-err = NewModelIn("other_devices", "", &dev)
+err = riak.NewModelIn("other_devices", "", &dev)
 dev.Description = "Some device"
 err = dev.Save
 fmt.Printf("Device saves as: %v\n", dev.Key())
 
-err = LoadModelFrom("other_devices", "some_key", &dev)
+err = riak.LoadModelFrom("other_devices", "some_key", &dev)
 ```
 
 ## Relationships using links
