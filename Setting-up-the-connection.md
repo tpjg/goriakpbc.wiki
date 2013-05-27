@@ -21,7 +21,9 @@ func main() {
 
 ```
 
-### Using multiple simultaneous connections to different clusters
+### Simultaneous connections to different clusters
+
+If your application is communicating with different clusters it can instantiate several riak.Client instances and use those rather then the (shared) default Riak client. See the example below.
 
 ```go
 package main
