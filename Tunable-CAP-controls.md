@@ -27,12 +27,12 @@ type Device struct {
 ...
 
 var dev Device 
-err = NewModel("new_key", &dev, riak.W1, riak.PW1)
+err = riak.NewModel("new_key", &dev, riak.W1, riak.PW1)
 // or retrieve an already existing Document Model from Riak:
-err = LoadModel("existing_key", &dev, riak.W1, riak.PW1)
+err = riak.LoadModel("existing_key", &dev, riak.W1, riak.PW1)
 
 // create a new model in another (non-default) bucket:
-err = NewModelIn("other_devices", "new_key", &dev)
+err = riak.NewModelIn("other_devices", "new_key", &dev)
 // load a model from another (non-default) bucket:
-err = LoadModelFrom("other_devices", "existing_key", &dev)
+err = riak.LoadModelFrom("other_devices", "existing_key", &dev)
 ```
