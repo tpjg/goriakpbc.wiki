@@ -33,7 +33,7 @@ obj := bucket.NewObject("")
 obj.ContentType = "text/plain"
 obj.Data = []byte("some text data")
 err := obj.Store()
-fmt.Printf("Key of newly stored object = %v\n", obj.Key)
+fmt.Printf("Key of newly stored object = %v\n", obj.Key())
 ```
 
 Retrieving an object and deleting it:
