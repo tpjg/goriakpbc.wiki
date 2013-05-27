@@ -1,7 +1,7 @@
 In Riak all data is stored in a bucket. Buckets can have several properties, like the number of replicas for objects in that bucket and whether siblings are allowed. The example below prints and then changes these properties.
 
 ```go
-bucket, err := NewBucket("testbucket")
+bucket, err := riak.NewBucket("testbucket")
 fmt.Printf("Objects in this bucket are replicated %v times\n", bucket.NVal())
 if bucket.AllowMult() {
     fmt.Println("Siblings are allowed in this bucket")
@@ -49,9 +49,9 @@ err = bucket.Delete("key_of_object")
 
 Retrieving or deleting objects without creating a riak.Bucket object first:
 ```go
-obj, err := GetFrom("bucketname", "key_of_object")
+obj, err := riak.GetFrom("bucketname", "key_of_object")
 
-err = DeleteFrom("bucketname", "key_of_object")
+err = riak.DeleteFrom("bucketname", "key_of_object")
 ```
 
 ## Siblings
@@ -78,7 +78,7 @@ It is up to the application to resolve any conflicts and populate an objects Con
 In Riak an object can have a list of metadata (http://docs.basho.com/riak/latest/references/appendices/concepts/Keys-and-Objects/), this is accessible as a map[string]string; see the example below:
 ```go
 	// Create object
-	obj := bucket.New("key_of_new_object")
+	obj := bucket.NewObject("key_of_new_object")
 	obj.ContentType = "text/plain"
 	obj.Data = []byte("some text")
 	// Add metadata
