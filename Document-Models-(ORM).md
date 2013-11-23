@@ -30,7 +30,7 @@ err = riak.NewModel("", &dev)
 dev.DownloadEnabled = true
 dev.Ip = "192.168.1.10"
 dev.Description = "Some device"
-err = dev.Save
+err = dev.Save()
 fmt.Printf("Device saves as: %v\n", dev.Key())
 ```
 
@@ -47,7 +47,7 @@ Models can also be created in, or loaded from, another bucket (other then define
 var dev Device
 err = riak.NewModelIn("other_devices", "", &dev)
 dev.Description = "Some device"
-err = dev.Save
+err = dev.Save()
 fmt.Printf("Device saves as: %v\n", dev.Key())
 
 err = riak.LoadModelFrom("other_devices", "some_key", &dev)
